@@ -1,10 +1,9 @@
 package com.jobfit_ai_backend.corejava.parser;
 
-public class PdfResumeParser implements ResumeParser {
+public class PdfResumeParser extends AbstractResumeParser {
 
-    @Override
-    public boolean supports(String fileName) {
-        return fileName != null && fileName.toLowerCase().endsWith(".pdf");
+    public PdfResumeParser() {
+        super(".pdf");
     }
 
     @Override

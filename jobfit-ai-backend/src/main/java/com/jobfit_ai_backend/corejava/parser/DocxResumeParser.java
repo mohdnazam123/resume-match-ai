@@ -1,10 +1,9 @@
 package com.jobfit_ai_backend.corejava.parser;
 
-public class DocxResumeParser implements ResumeParser {
+public class DocxResumeParser extends AbstractResumeParser {
 
-    @Override
-    public boolean supports(String fileName) {
-        return fileName != null && fileName.toLowerCase().endsWith(".docx");
+    public DocxResumeParser() {
+        super(".docx");
     }
 
     @Override
