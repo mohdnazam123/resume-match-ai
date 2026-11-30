@@ -7,6 +7,18 @@ import com.jobfit_ai_backend.corejava.util.SkillMatcher;
 
 public class OopDemo {
     public static void main(String[] args) {
+        // Week 3 Din 1: inheritance (BaseEntity)
+        Resume a = new Resume("Monaz");
+        Resume b = new Resume("Ali");
+        JobDescription j = new JobDescription("Dev", "TCS");
+
+        System.out.println("a id: " + a.getId());
+        System.out.println("b id: " + b.getId());
+        System.out.println("j id: " + j.getId());
+        System.out.println("j created: " + j.getCreatedAt());
+        System.out.println();
+
+        // Purana code
         Resume resume = new Resume("Monaz");
         resume.addSkill(new Skill("java", 4));
         resume.addSkill(new Skill("spring", 3));
@@ -27,30 +39,10 @@ public class OopDemo {
         System.out.println("Matched: " + SkillMatcher.countMatched(resume, jd));
         System.out.println("Match %: " + SkillMatcher.matchPercentage(resume, jd));
 
-        // Edge case 1: level 0
-        try {
-            new Skill("java", 0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Edge 1: " + e.getMessage());
-        }
-
-        // Edge case 2: sirf spaces wala naam
-        try {
-            new Resume("  ");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Edge 2: " + e.getMessage());
-        }
-
-        // Edge case 3: 0 skills wali JD
-        Resume r = new Resume("Monaz");
-        r.addSkill(new Skill("java", 4));
-        System.out.println("Edge 3: " + SkillMatcher.matchPercentage(r, jd2));
-
-        // Bug test
         JobDescription jd3 = new JobDescription("Test Role");
         jd3.addRequiredSkill("java");
         jd3.addRequiredSkill("docker");
         jd3.addRequiredSkill("kafka");
-        System.out.println("Bug test: " + SkillMatcher.matchPercentage(r, jd3));
+        System.out.println("Bug test: " + SkillMatcher.matchPercentage(resume, jd3));
     }
 }

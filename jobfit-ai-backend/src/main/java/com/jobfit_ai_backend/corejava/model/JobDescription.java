@@ -1,18 +1,18 @@
 package com.jobfit_ai_backend.corejava.model;
 
-public class JobDescription {
+public class JobDescription extends BaseEntity {
 
     private String title;
     private String company;
     private String[] requiredSkills;
     private int skillCount;
 
-    // Constructor chaining: do parameter wala, teen parameter wale ko call karta hai
     public JobDescription(String title) {
         this(title, "Unknown");
     }
 
     public JobDescription(String title, String company) {
+        super();
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Job title khali nahi ho sakta");
         }

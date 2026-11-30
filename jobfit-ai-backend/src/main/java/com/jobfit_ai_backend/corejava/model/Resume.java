@@ -1,12 +1,13 @@
 package com.jobfit_ai_backend.corejava.model;
 
-public class Resume {
+public class Resume extends BaseEntity {
 
     private String candidateName;
     private Skill[] skills;
     private int skillCount;
 
     public Resume(String candidateName) {
+        super();
         if (candidateName == null || candidateName.isBlank()) {
             throw new IllegalArgumentException("Candidate ka naam khali nahi ho sakta");
         }
@@ -40,6 +41,7 @@ public class Resume {
         }
         return skills[index];
     }
+
     public boolean hasSkill(String skillName) {
         if (skillName == null || skillName.isBlank()) {
             return false;
