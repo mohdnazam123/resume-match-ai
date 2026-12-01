@@ -1,10 +1,13 @@
 package com.jobfit_ai_backend.corejava.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Resume extends BaseEntity {
 
     private String candidateName;
-    private Skill[] skills;
-    private int skillCount;
+    private final List<Skill> skills = new ArrayList<>();
 
     public Resume(String candidateName) {
         super();
@@ -12,19 +15,27 @@ public class Resume extends BaseEntity {
             throw new IllegalArgumentException("Candidate ka naam khali nahi ho sakta");
         }
         this.candidateName = candidateName.trim();
-        this.skills = new Skill[10];
-        this.skillCount = 0;
     }
 
     public void addSkill(Skill skill) {
         if (skill == null) {
             throw new IllegalArgumentException("Skill null nahi ho sakti");
         }
-        if (skillCount == skills.length) {
-            throw new IllegalStateException("Resume mein 10 se zyada skills nahi aa sakti");
+        skills.add(skill);
+    }
+
+    public boolean removeSkill(String skillName) {
+        if (skillName == null || skillName.isBlank()) {
+            return false;
         }
-        skills[skillCount] = skill;
-        skillCount++;
+        String target = skillName.trim().toLowerCase();
+        for (int i = 0; i < skills.size(); i++) {
+            if (skills.get(i).getName().equals(target)) {
+                skills.remove(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     public String getCandidateName() {
@@ -32,14 +43,18 @@ public class Resume extends BaseEntity {
     }
 
     public int getSkillCount() {
-        return skillCount;
+        return skills.size();
     }
 
     public Skill getSkill(int index) {
-        if (index < 0 || index >= skillCount) {
+        if (index < 0 || index >= skills.size()) {
             throw new IndexOutOfBoundsException("Galat index: " + index);
         }
-        return skills[index];
+        return skills.get(index);
+    }
+
+    public List<Skill> getSkills() {
+        return Collections.unmodifiableList(skills);
     }
 
     public boolean hasSkill(String skillName) {
@@ -47,8 +62,8 @@ public class Resume extends BaseEntity {
             return false;
         }
         String target = skillName.trim().toLowerCase();
-        for (int i = 0; i < skillCount; i++) {
-            if (skills[i].getName().equals(target)) {
+        for (Skill skill : skills) {
+            if (skill.getName().equals(target)) {
                 return true;
             }
         }
@@ -58,10 +73,11 @@ public class Resume extends BaseEntity {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Resume of ").append(candidateName).append(" (").append(skillCount).append(" skills): ");
-        for (int i = 0; i < skillCount; i++) {
-            sb.append(skills[i].getName());
-            if (i < skillCount - 1) {
+        sb.append("Resume of ").append(candidateName)
+                .append(" (").append(skills.size()).append(" skills): ");
+        for (int i = 0; i < skills.size(); i++) {
+            sb.append(skills.get(i).getName());
+            if (i < skills.size() - 1) {
                 sb.append(", ");
             }
         }
