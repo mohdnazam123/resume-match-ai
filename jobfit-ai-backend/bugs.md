@@ -68,3 +68,46 @@ nahi mila. Asli wajah (file nahi mili) chain se gayab.
 
 **Seekh:** Exception wrap karte waqt hamesha original ko cause ke
 roop mein pass karo.
+
+## Bug 6: Map.get() se NullPointerException
+
+**Reproduce:** freq.put(w, freq.get(w) + 1) likha. Pehle keyword par crash.
+
+**Find:** Stack trace mein NullPointerException, line wahi jahan get() hai.
+get() na milne par null deta hai, aur null + 1 nahi hota (unboxing).
+
+**Fix:** freq.getOrDefault(w, 0) + 1
+
+**Seekh:** Map.get() ka jawab null ho sakta hai, hamesha sochna.
+
+## Bug 7: Loop mein remove karne se element chhoot gaya (bina error)
+
+**Reproduce:** for-each loop ke andar list.remove(s) kiya, doosre aakhri
+element par.
+
+**Find:** Koi exception nahi aayi. visited list dekhi toh aakhri element
+dekha hi nahi gaya tha.
+
+**Fix:** Iterator.remove() ya list.removeIf(...) use karo.
+
+**Seekh:** Loop ke dauran list mat badlo. Ye bug kabhi error deta hai
+(ConcurrentModificationException), kabhi chup rehta hai.
+
+## Bug 8: equals likha par hashCode bhool gaye
+
+**Reproduce:** EqualsDemo mein BadSkill, sirf equals() override kiya.
+
+**Find:** HashSet mein do "same" objects ka size 2 aaya, contains false.
+Koi error nahi, sirf galat jawab.
+
+**Fix:** equals aur hashCode dono same fields par likhe.
+
+**Seekh:** Dono ek saath override karo, warna HashSet/HashMap toot jate hain.
+
+## Bug 9: List.remove(int) aur remove(Object) mein confusion
+
+**Reproduce:** List<Integer> par remove(1) aur remove(Integer.valueOf(10)).
+
+**Find:** Pehle ne index 1 hataya, doosre ne value 10.
+
+**Seekh:** Integer list mein remove(Integer.valueOf(x)) likho jab value hatani ho.
