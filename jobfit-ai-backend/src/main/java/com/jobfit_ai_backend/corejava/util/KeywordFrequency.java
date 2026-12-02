@@ -1,9 +1,6 @@
 package com.jobfit_ai_backend.corejava.util;
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class KeywordFrequency {
 
@@ -19,9 +16,10 @@ public class KeywordFrequency {
             }
             freq.put(keyword, freq.getOrDefault(keyword, 0) + 1);
         }
-
         return freq;
     }
+
+    // Kam se kam minCount baar aane wale keywords
     public static Set<String> atLeast(Map<String, Integer> freq, int minCount) {
         Set<String> result = new LinkedHashSet<>();
         if (freq == null) {
@@ -35,27 +33,28 @@ public class KeywordFrequency {
         return result;
     }
 
-    // Sabse zyada aane wale n keywords (abhi simple loop se, Din 5 mein sort se karenge)
+    // Sabse zyada aane wale n keywords (sort se)
     public static Map<String, Integer> top(Map<String, Integer> freq, int n) {
-        Map<String, Integer> copy = new LinkedHashMap<>(freq);
         Map<String, Integer> result = new LinkedHashMap<>();
+        if (freq == null || n <= 0) {
+            return result;
+        }
 
-        while (result.size() < n && !copy.isEmpty()) {
-            String bestKey = null;
-            int bestCount = -1;
-            for (Map.Entry<String, Integer> entry : copy.entrySet()) {
-                if (entry.getValue() > bestCount) {
-                    bestKey = entry.getKey();
-                    bestCount = entry.getValue();
-                }
+        List<Map.Entry<String, Integer>> entries = new ArrayList<>(freq.entrySet());
+        entries.sort(new Comparator<Map.Entry<String, Integer>>() {
+            @Override
+            public int compare(Map.Entry<String, Integer> a, Map.Entry<String, Integer> b) {
+                return Integer.compare(b.getValue(), a.getValue());
             }
-            result.put(bestKey, bestCount);
-            copy.remove(bestKey);
+        });
+
+        for (int i = 0; i < entries.size() && i < n; i++) {
+            result.put(entries.get(i).getKey(), entries.get(i).getValue());
         }
         return result;
     }
 
-    // JD ke keywords ko unki ginti se tolke score: jo keyword zyada aaya uski value zyada
+    // JD ke keywords ko unki ginti se tolke score
     public static double weightedMatch(Map<String, Integer> jdFreq, Set<String> resumeKeywords) {
         if (jdFreq == null || resumeKeywords == null) {
             return 0.0;
@@ -68,7 +67,6 @@ public class KeywordFrequency {
                 matched += entry.getValue();
             }
         }
-
         if (total == 0) {
             return 0.0;
         }

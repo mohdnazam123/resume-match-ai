@@ -2,7 +2,7 @@ package com.jobfit_ai_backend.corejava.model;
 
 import java.util.Objects;
 
-public class Skill {
+public class Skill implements Comparable<Skill> {
 
     private final String name;
     private final int level;
@@ -24,6 +24,11 @@ public class Skill {
 
     public int getLevel() {
         return level;
+    }
+
+    @Override
+    public int compareTo(Skill other) {
+        return name.compareTo(other.name);
     }
 
     @Override
