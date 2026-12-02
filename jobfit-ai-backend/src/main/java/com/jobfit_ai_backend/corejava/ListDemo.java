@@ -16,7 +16,7 @@ public class ListDemo {
         System.out.println("1: " + names + " size=" + names.size());
 
         names.add(1, "docker");
- h       System.out.println("2: " + names);
+        System.out.println("2: " + names);
 
         names.set(0, "kotlin");
         System.out.println("3: " + names);

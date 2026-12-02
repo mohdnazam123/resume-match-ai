@@ -1,9 +1,11 @@
 package com.jobfit_ai_backend.corejava.model;
 
+import java.util.Objects;
+
 public class Skill {
 
-    private String name;
-    private int level;
+    private final String name;
+    private final int level;
 
     public Skill(String name, int level) {
         if (name == null || name.isBlank()) {
@@ -22,6 +24,23 @@ public class Skill {
 
     public int getLevel() {
         return level;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Skill other = (Skill) o;
+        return name.equals(other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 
     @Override
