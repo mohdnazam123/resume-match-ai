@@ -5,6 +5,7 @@ import com.jobfit_ai_backend.corejava.model.Resume;
 import com.jobfit_ai_backend.corejava.model.Skill;
 
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -50,5 +51,15 @@ public class StreamSkillGap {
             return 0.0;
         }
         return matched(resume, jd).size() * 100.0 / required.size();
+    }
+    public static String joinNames(List<Skill> skills, int minLevel) {
+        if (skills == null) {
+            return "";
+        }
+        return skills.stream()
+                .filter(s -> s.getLevel() >= minLevel)
+                .map(Skill::getName)
+                .sorted()
+                .collect(Collectors.joining(", "));
     }
 }

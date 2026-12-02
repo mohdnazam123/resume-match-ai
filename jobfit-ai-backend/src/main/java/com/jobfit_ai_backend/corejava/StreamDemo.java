@@ -142,5 +142,10 @@ public class StreamDemo {
                 .collect(Collectors.toCollection(ArrayList::new));
         editable.add("x");
         System.out.println("14: fix -> " + editable);
+
+        System.out.println("15: " + StreamSkillGap.joinNames(skills, 3));
+        System.out.println("15: " + StreamSkillGap.joinNames(skills, 1));
+        System.out.println("15: '" + StreamSkillGap.joinNames(skills, 5) + "'");
+        System.out.println("15: '" + StreamSkillGap.joinNames(null, 3) + "'");
     }
 }
