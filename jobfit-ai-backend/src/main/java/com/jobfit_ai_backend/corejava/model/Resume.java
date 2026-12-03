@@ -3,6 +3,7 @@ package com.jobfit_ai_backend.corejava.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 public class Resume extends BaseEntity {
 
@@ -68,6 +69,15 @@ public class Resume extends BaseEntity {
             }
         }
         return false;
+    }
+    public Optional<Skill> findSkill(String skillName) {
+        if (skillName == null || skillName.isBlank()) {
+            return Optional.empty();
+        }
+        String target = skillName.trim().toLowerCase();
+        return skills.stream()
+                .filter(s -> s.getName().equals(target))
+                .findFirst();
     }
 
     @Override
