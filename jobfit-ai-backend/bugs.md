@@ -111,3 +111,50 @@ Koi error nahi, sirf galat jawab.
 **Find:** Pehle ne index 1 hataya, doosre ne value 10.
 
 **Seekh:** Integer list mein remove(Integer.valueOf(x)) likho jab value hatani ho.
+
+## Bug 10: Optional.get() bina check kiye
+
+**Reproduce:** r.findSkill("docker").get() jab docker resume mein nahi tha.
+
+**Find:** NoSuchElementException. Optional khali tha aur get() ne seedha
+crash kar diya. Yaani null ka darr bas naam badal ke wapas aa gaya.
+
+**Fix:** map(...).orElse(...) ya orElseThrow(apni exception).
+
+**Seekh:** get() ki jagah orElse, orElseGet, orElseThrow ya ifPresent.
+
+## Bug 11: Collectors.toMap mein duplicate key
+
+**Reproduce:** List mein "java" do baar tha, toMap(naam, level) chalaya.
+
+**Find:** IllegalStateException "Duplicate key java". toMap bina merge
+function ke duplicate nahi sambhalta.
+
+**Fix:** Teesra argument diya: Math::max (zyada level rakho).
+
+**Seekh:** Jahan duplicate ho sakte hon wahan toMap mein merge function do.
+
+## Bug 12: sorted() aise type par jo Comparable nahi
+
+**Reproduce:** Stream.of(new Object(), new Object()).sorted().toList()
+
+**Find:** ClassCastException. sorted() bina argument ke elements ko
+Comparable maanta hai, Object nahi hai.
+
+**Fix:** sorted(Comparator...) do, ya class ko Comparable banao.
+
+**Seekh:** Apni class ko sort karna ho toh Comparable lagao ya
+Comparator do.
+
+## Bug 13: Integer ko == se compare kiya
+
+**Reproduce:** Integer c = 1000, d = 1000; c == d
+
+**Find:** false aaya, jabki 127 ke liye true aata hai. Java -128 se 127
+ke Integer objects cache karti hai, uske upar naye object bante hain
+aur == address compare karta hai.
+
+**Fix:** c.equals(d)
+
+**Seekh:** Wrapper types (Integer, Long) aur String ko equals() se
+compare karo, == se nahi.
