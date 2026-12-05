@@ -16,14 +16,10 @@ public class SafeCache<K, V> {
             throw new IllegalArgumentException("key aur loader null nahi ho sakte");
         }
         calls.incrementAndGet();
-
-        V v = cache.get(key);
-        if (v == null) {
+        return cache.computeIfAbsent(key, k -> {
             loads.incrementAndGet();
-            v = loader.apply(key);
-            cache.put(key, v);
-        }
-        return v;
+            return loader.apply(k);
+        });
     }
 
     public int hits() {
