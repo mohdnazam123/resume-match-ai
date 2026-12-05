@@ -158,3 +158,16 @@ aur == address compare karta hai.
 
 **Seekh:** Wrapper types (Integer, Long) aur String ko equals() se
 compare karo, == se nahi.
+
+## Bug 14: Cache stampede (get phir put, computeIfAbsent ki jagah)
+
+**Reproduce:** SafeCache.get mein cache.get(key), null ho toh loader
+chalao aur cache.put(key, v). 30 threads ek saath, same key.
+
+**Find:** loads = 30 aaya, 1 hona chahiye tha. Sab threads ne ek saath
+dekha ki key nahi hai aur sabne loader chala diya (check-then-act).
+
+**Fix:** cache.computeIfAbsent(key, k -> loader.apply(k)), jo atomic hai.
+
+**Seekh:** ConcurrentHashMap ke alag-alag get aur put milke atomic nahi.
+Compound kaam ke liye computeIfAbsent, merge jaise methods use karo.
